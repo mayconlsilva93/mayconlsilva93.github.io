@@ -87,7 +87,7 @@ $$('.tv').forEach(tv=>{const scr=$('.scr',tv),now=$('.now',tv);
   $$('.it',tv).forEach(i=>i.style.display=!c.dataset.f||i.dataset.g===c.dataset.f?'':'none');const v=$$('.it',tv).find(i=>i.style.display!=='none');if(v)play(v.dataset.id,v.dataset.t,0)});
 });
 // disco
-$$('.disco').forEach(d=>{const cd=$('.cd',d),fr=$('.fr',d);const go=()=>{cd.classList.add('on');if(!fr.innerHTML)fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${fr.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="lançamento"></iframe>`;fr.classList.add('on')};cd.onclick=go;$('.play',d).onclick=go});
+$$('.disco').forEach(d=>{const cd=$('.cd',d),fr=$('.fr',d);const go=()=>{cd.classList.add('on');if(!fr.innerHTML)fr.innerHTML=fr.dataset.sp?`<iframe src="https://open.spotify.com/embed/album/${fr.dataset.sp}?theme=0" allow="autoplay; clipboard-write; encrypted-media" title="lançamento"></iframe>`:`<iframe src="https://www.youtube-nocookie.com/embed/${fr.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="lançamento"></iframe>`;fr.classList.add('on')};cd.onclick=go;$('.play',d).onclick=go});
 // aftermovies do Drive: carregam ao entrar na tela
 const lz=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.src=x.target.dataset.src;lz.unobserve(x.target)}}),{rootMargin:'200px'});$$('iframe[data-src]').forEach(f=>lz.observe(f));
 

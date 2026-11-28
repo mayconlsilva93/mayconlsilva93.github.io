@@ -233,3 +233,4 @@ footer small{display:block;width:100%;color:#666;font-size:13px}
 .spot{border:3px solid #000;width:100%;max-width:900px;height:352px}
 .nums b span{display:inline;margin:0;font-size:inherit;letter-spacing:0;text-transform:none}
 .nums b small{opacity:0;transition:opacity .3s}.nums b small.on{opacity:1}
+.disco .fr.sp{aspect-ratio:auto;height:352px;border:0}
