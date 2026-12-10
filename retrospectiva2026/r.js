@@ -18,6 +18,7 @@ const fmt=n=>Number(n).toLocaleString('pt-BR');
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const IMG={'Ramonstro':'ramonstro','Carloto':'carloto','Sena':'sena','Cenoura':'cenoura','Maneira':'maneira','Amaro':'amaro','Josu':'josu','Cadu Vieira':'cadu-vieira'};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const FEM=new Set(['Maneira']),ord_=(n,a)=>n+(FEM.has(a)?'ª':'º');
 const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];
 // posições com empate: [[nome,n,pos],...]
 const pos=A=>{let p=0,last=null;return A.map((a,i)=>{if(a[1]!==last){p=i+1;last=a[1]}return[a[0],a[1],p]})};
@@ -76,9 +77,9 @@ function slides(D){
  const A=pos(D.art),F=A.filter(a=>a[2]===1),R=A.filter(a=>a[2]>1),RS=R.slice(0,F.length>1?3:4),RX=R.slice(RS.length);
  while(RX.length&&RS.length&&RX[0][2]===RS[RS.length-1][2])RS.push(RX.shift()); // não corta empate
  const card=a=>`<div class="tc"><img class="ph" src="i/${IMG[a[0]]}-card.webp" alt=""><img class="lg" src="i/${IMG[a[0]]}-logo.webp" alt="${a[0]}"><div class="bd">${a[1]} ${a[1]==1?'show':'shows'}</div></div>`;
- S.push({bg:'#000',h:`<div class="tag a d1" style="background:var(--y);color:#000">${F.length>1?'Empatados no topo':'O mais contratado'}</div>
+ S.push({bg:'#000',h:`<div class="tag a d1" style="background:var(--y);color:#000">${F.length>1?(F.every(a=>FEM.has(a[0]))?'Empatadas no topo':'Empate no topo'):(FEM.has(F[0][0])?'A mais contratada':'O mais contratado')}</div>
   <div class="top1 n${Math.min(F.length,3)} a d2">${F.slice(0,3).map(card).join('')}</div>
-  ${RS.length?`<div class="rk">${RS.map((a,i)=>`<div class="r a d${Math.min(3+i,6)}"><span class="p">${a[2]}º</span><img src="i/${IMG[a[0]]}-card.webp" alt=""><span class="n">${a[0]}</span><span class="q">${a[1]}<small>${a[1]==1?'show':'shows'}</small></span></div>`).join('')}</div>`:''}
+  ${RS.length?`<div class="rk">${RS.map((a,i)=>`<div class="r a d${Math.min(3+i,6)}"><span class="p">${ord_(a[2],a[0])}</span><img src="i/${IMG[a[0]]}-card.webp" alt=""><span class="n">${a[0]}</span><span class="q">${a[1]}<small>${a[1]==1?'show':'shows'}</small></span></div>`).join('')}</div>`:''}
   ${RX.length?`<p class="tx a d6 mute" style="margin-top:calc(var(--u)*3)">e mais ${lst(RX.map(a=>a[0]))}.</p>`:''}`});
  if(D.ct&&D.ct.length){const C=pos(D.ct),tie=C.length>1&&C[1][2]===1;
   S.push({bg:'var(--b)',h:`<div class="tag a d1" style="background:var(--g);color:#000">Ranking de contratantes</div>
@@ -88,16 +89,15 @@ function slides(D){
  S.push({bg:'var(--o)',h:`${st(2,'width:62%;left:calc(var(--u)*7);top:calc(var(--u)*24);transform:rotate(-5deg)')}
   <div class="ttl ol it a d2 fit" style="font-size:calc(var(--u)*19);color:#fff;margin-top:calc(var(--u)*22)">Muito<br>obrigado!</div>
   <p class="tx a d3" style="font-size:calc(var(--u)*5)">Cada show, cada noite, cada pista lotada: nada disso acontece sem parceiros como vocês.</p>`});
- S.push({bg:'#000',id:'res',h:`<div class="tag a d1" style="background:var(--y);color:#000;align-self:center">Seu resumo 2026</div>
-  <div class="prev a d2"><img id="pv" alt="Resumo da retrospectiva"></div>
-  <div class="btns a d3"><button class="bt" data-act="share">${ICS} Compartilhar nos stories</button><button class="lnk" data-act="save">salvar imagem</button></div>`});
- S.push({bg:'var(--b)',id:'fim',h:`${st(3,'width:36%;right:calc(var(--u)*7);top:calc(var(--u)*17);transform:rotate(10deg)')}
+ S.push({bg:'var(--b)',id:'fim',nx:'Ver meu resumo',hot:1,h:`${st(3,'width:36%;right:calc(var(--u)*7);top:calc(var(--u)*17);transform:rotate(10deg)')}
   <div class="tag a d1" style="background:var(--p);color:#000">Boas festas</div>
   <div class="ttl ol it a d2 fit" style="font-size:calc(var(--u)*16);color:var(--y)">Feliz<br>2027!</div>
   <p class="tx a d3">Obrigado por estar com a gente em 2026. A sua parceria foi essencial para o sucesso da DROM este ano, e queremos seguir juntos em 2027, com ainda mais pistas lotadas.</p>
   <p class="tx a d4" style="margin-top:calc(var(--u)*3)">Um feliz ano novo para toda a equipe!<br><b>Equipe DROM</b></p>
-  <div class="btns a d5"><button class="bt" data-act="share">${ICS} Compartilhar nos stories</button>
-  <div class="rowb"><button class="bt w" data-act="res">Ver resumo</button><button class="bt w" data-act="again">Ver de novo</button></div></div>`});
+`});
+ S.push({bg:'#000',id:'res',h:`<div class="tag a d1" style="background:var(--y);color:#000;align-self:center">Seu resumo 2026</div>
+  <div class="prev a d2"><img id="pv" alt="Resumo da retrospectiva"></div>
+  <div class="btns a d3"><button class="bt" data-act="share">${ICS} Compartilhar nos stories</button><div class="rowb"><button class="bt w" data-act="save">Salvar imagem</button><button class="bt w" data-act="again">Ver de novo</button></div></div>`});
  return S;
 }
 
@@ -154,7 +154,7 @@ async function main(){
   secs[cur]?.classList.remove('on');cur=i;const s=secs[i];void s.offsetWidth;s.classList.add('on');s.scrollTop=0;
   bars.forEach((b,j)=>b.style.width=j<=i?'100%':'0');
   $$('[data-n]',s).forEach(conta);
-  $('.nx').style.visibility=i===S.length-1?'hidden':'';$('.nx span').textContent=S[i].nx||(s.id==='res'?'Mensagem final':'Avançar');$('.bk2').style.visibility=i?'':'hidden';
+  $('.nx').style.visibility=i===S.length-1?'hidden':'';$('.nx span').textContent=S[i].nx||'Avançar';$('.nx').classList.toggle('hot',!!S[i].hot);$('.bk2').style.visibility=i?'':'hidden';
   if(s.id==='res'){tk('resumo');getBlob().then(b=>{const pv=$('#pv');if(!pv.src)pv.src=URL.createObjectURL(b)})}
   if(s.id==='fim')tk('end');
   if(i===0)getBlob();
