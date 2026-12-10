@@ -29,7 +29,7 @@ function render(){const S=P.map(p=>({p,t:stat(p.s)}));
  ${API?'':'<p class="warn">O registro de aberturas ainda não está ligado (falta implantar o Apps Script). Os links já funcionam; por enquanto "enviada" fica salvo só neste aparelho.</p>'}
  <div class="kp"><div><b>${P.length}</b><span>links</span></div><div><b>${n('sent')}</b><span>enviadas</span></div><div><b>${n('op')}</b><span>abertas</span></div><div><b>${n('end')}</b><span>viram até o fim</span></div><div><b>${n('sh')}</b><span>compartilharam</span></div><div><b>${n('sv')}</b><span>salvaram imagem</span></div></div>
  <div class="grid">${S.map(({p,t})=>`<div class="c ${t.sent?'sent':''}" data-s="${p.s}">
-  <h3>${esc(p.curto)}<em>${p.n26} shows · ${p.dias} ${p.tipo==='casa'?'noites':'datas'} · ${p.horas} h<br>top: ${esc(p.top[0])} (${p.top[1]})</em></h3>
+  <h3>${esc(p.curto)}<em>${p.n26} shows · ${p.dias} dias · ${p.horas} h<br>top: ${esc(p.top[0])} (${p.top[1]})</em></h3>
   <div class="st"><span class="s1 ${t.sent?'on':''}">${t.sent?'enviada '+dh(t.sent).slice(0,5):'não enviada'}</span><span class="s2 ${t.op?'on':''}">${t.op?`aberta ${t.op}x${t.uv>1?` (${t.uv} pessoas)`:''}`:'não aberta'}</span><span class="s6 ${t.res?'on':''}">viu resumo</span><span class="s3 ${t.end?'on':''}">viu até o fim</span><span class="s4 ${t.sh?'on':''}">compartilhou${t.sh>1?' '+t.sh+'x':''}</span><span class="s5 ${t.sv?'on':''}">salvou imagem${t.sv>1?' '+t.sv+'x':''}</span></div>
   ${t.last?`<div class="meta">última abertura: ${dh(t.last)}</div>`:''}
   <div class="lk"><input readonly value="${esc(link(p))}"><button class="b" data-a="cp">Copiar</button><a class="b" href="${esc(link(p))}" target="_blank" rel="noopener">Abrir</a></div>
@@ -40,8 +40,8 @@ function render(){const S=P.map(p=>({p,t:stat(p.s)}));
 }
 // textos
 const T={
- completo:(c,p,l,a)=>`Oi, ${c}! Tudo bem?\n\n2026 foi um ano gigante pra DROM, e você fez parte disso de um jeito muito especial. Preparamos uma retrospectiva DROM × ${p.curto} com tudo o que a gente viveu junto este ano 🎉\n\n👉 ${l}\n\n(abre melhor no celular, é rapidinho)\n\nSe curtir, compartilha nos stories e marca a @dromentretenimento 🧡\n\nMuito obrigado pela parceria e boas festas!\n${a}`,
- curto:(c,p,l,a)=>`Oi, ${c}! Preparamos a retrospectiva 2026 DROM × ${p.curto}, com tudo o que vivemos juntos este ano 🎉\n\n${l}\n\nObrigado pela parceria e boas festas! 🧡\n${a}`,
+ completo:(c,p,l,a)=>`Oi, ${c}! Tudo bem?\n\n2026 foi um ano gigante pra DROM, e você fez parte disso de um jeito muito especial. Preparamos uma retrospectiva DROM + ${p.curto} com tudo o que a gente viveu junto este ano 🎉\n\n👉 ${l}\n\n(abre melhor no celular, é rapidinho)\n\nSe curtir, compartilha nos stories e marca a @dromentretenimento 🧡\n\nMuito obrigado pela parceria e boas festas!\n${a}`,
+ curto:(c,p,l,a)=>`Oi, ${c}! Preparamos a retrospectiva 2026 DROM + ${p.curto}, com tudo o que vivemos juntos este ano 🎉\n\n${l}\n\nObrigado pela parceria e boas festas! 🧡\n${a}`,
  solto:(c,p,l,a)=>`${c}!! 🔥 Foram ${p.n26} shows DROM com vocês em 2026, então fizemos uma retrospectiva especial pra relembrar:\n\n${l}\n\nCompartilha nos stories e marca a @dromentretenimento! Valeu demais pela parceria, boas festas e que venha 2027 🧡\n${a}`};
 let cur=null,var_='completo';
 function dlg(p,ci){const c=$$(`[data-s="${p.s}"] .ct .r`)[ci];cur={p,ci,nome:c?$('.n',c).value.trim().split(/\s+/)[0]:'',tel:c?$('.t',c).value:''};

@@ -30,7 +30,7 @@ function slides(D){
  const st=(n,css)=>`<img class="stk" src="i/st${n}.webp" style="${css}" alt="">`;
  S.push({bg:'var(--b)',h:`${st(3,'width:58%;right:-8%;top:15%;transform:rotate(12deg)')}
   <div class="tag a d1" style="background:var(--y);color:#000">Retrospectiva 2026</div>
-  <div class="ttl ol a d2 l2">DROM ×</div>
+  <div class="ttl ol a d2 l2">DROM +</div>
   <div class="ttl ol a d3 fit" style="color:var(--y);font-size:calc(var(--u)*19)">${D.curto}</div>
   <p class="tx a d4">Um ano inteiro de pista cheia. Bora relembrar o que a gente viveu junto em 2026?</p>
   <div class="hint">toque para começar</div>`,auto:0});
@@ -47,8 +47,9 @@ function slides(D){
   cal+=`<div>${MES[m].slice(0,3).toUpperCase()}<span>${c}</span></div>`}
  S.push({bg:'var(--g)',fg:'#000',h:`<div class="tag a d1" style="background:#fff">${casa?'Na sua pista':'No seu line-up'}</div>
   <div class="ttl big a d2" data-n="${D.dias}">0</div>
-  <div class="ttl l1 a d3">${D.dias==1?(casa?'noite':'data'):(casa?'noites':'datas')}</div>
-  <p class="tx a d3">${casa?'com artistas DROM tocando na sua casa':'com artistas DROM nos seus eventos'} ao longo do ano.</p>
+  <div class="ttl l1 a d3">${D.dias==1?'dia':'dias'}</div>
+  <div class="ttl l2 a d3">com shows</div>
+  <p class="tx a d3">de artistas DROM ${casa?'na sua casa':'nos seus eventos'} ao longo do ano.</p>
   <div class="cal a d4">${cal}</div>`});
  const h=D.horas,eq=h>=24?`O equivalente a <b>${(h/24).toLocaleString('pt-BR',{maximumFractionDigits:1})} dias</b> de som sem parar.`:`São <b>${fmt(h*60)} minutos</b> de pista.`;
  S.push({bg:'var(--y)',fg:'#000',h:`${st(5,'width:46%;right:-6%;bottom:9%;transform:rotate(-10deg)')}
@@ -58,20 +59,22 @@ function slides(D){
   <div class="ttl l2 a d3">de música</div>
   <p class="tx a d4">${eq}</p>`});
  const dt=s=>{const[y,m,d]=s.split('-');return `${+d} de ${MES[m-1]}`};
- const big=D.big[1]>=3,mes=D.dias>=6&&D.mes[1]>=3;
+ const big=D.bigs&&D.bigs.length,mes=D.dias>=6&&D.mes[1]>=3;
+ const lst=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];
  if(big||mes)S.push({bg:'var(--p)',fg:'#000',h:`<div class="tag a d1" style="background:var(--g)">Destaques do ano</div>
-  ${big?`<div class="ttl l2 a d2">A noite mais DROM</div><div class="ttl ol a d2" style="color:#fff;font-size:calc(var(--u)*15);margin-top:8px">${dt(D.big[0])}</div>
-   <p class="tx a d3" style="margin-top:12px"><b>${D.big[1]} artistas DROM</b> no mesmo dia${casa?' na sua pista':''}.</p>`:''}
-  ${mes?`<div class="ttl l2 a d4" style="margin-top:calc(var(--u)*9)">O mês mais forte</div><div class="ttl ol a d4" style="color:#fff;font-size:calc(var(--u)*15);margin-top:8px">${MES[D.mes[0]-1]}</div>
-   <p class="tx a d5" style="margin-top:12px"><b>${D.mes[1]} shows</b> em um só mês.</p>`:''}`});
+  ${big?`<div class="ttl l2 a d2">${D.bigs.length>1?'Os dias':'O dia'} com mais artistas DROM no line-up</div>
+   ${D.bigs.map((b,i)=>`<div class="ttl ol a d${Math.min(2+i,4)}" style="color:#fff;font-size:calc(var(--u)*${D.bigs.length>1?10:14});margin-top:calc(var(--u)*3)">${dt(b[0])}</div>
+   <p class="tx a d${Math.min(2+i,4)}" style="margin-top:calc(var(--u)*3)"><b>${b[1].length} artistas:</b> ${lst(b[1])}</p>`).join('')}`:''}
+  ${mes?`<div class="ttl l2 a d4" style="margin-top:calc(var(--u)*${big?8:0})">O mês mais forte</div><div class="ttl ol a d4" style="color:#fff;font-size:calc(var(--u)*${big&&D.bigs.length>1?10:14});margin-top:calc(var(--u)*3)">${MES[D.mes[0]-1]}</div>
+   <p class="tx a d5" style="margin-top:calc(var(--u)*3)"><b>${D.mes[1]} shows</b> em um só mês.</p>`:''}`});
  const A=D.art,f=A[0];
  S.push({bg:'#000',h:`<div class="tag a d1" style="background:var(--y);color:#000">Os mais contratados</div>
-  <div class="top1 a d2"><img src="i/${IMG[f[0]]}-card.webp" alt=""><div class="bd">${f[1]} shows</div></div><div class="lgw a d3"><img src="i/${IMG[f[0]]}-logo.webp" alt="${f[0]}"></div>
+  <div class="top1 a d2"><img src="i/${IMG[f[0]]}-card.webp" alt=""><div class="as"><span class="p1">#1</span><img class="lg" src="i/${IMG[f[0]]}-logo.webp" alt="${f[0]}"><div class="bd">${f[1]} shows</div></div></div>
   <div class="rk">${A.slice(1,5).map((a,i)=>`<div class="r a d${Math.min(3+i,6)}"><span class="p">${i+2}</span><img src="i/${IMG[a[0]]}-card.webp" alt=""><span class="n">${a[0]}</span><span class="q">${a[1]}<small>${a[1]==1?'show':'shows'}</small></span></div>`).join('')}</div>
   ${A.length>5?`<p class="tx a d6 mute" style="margin-top:12px">e mais ${A.slice(5).map(a=>a[0]).join(', ').replace(/, ([^,]*)$/,' e $1')}.</p>`:''}`,cls:'pt'});
  if(D.ct&&D.ct.length){const tie=D.ct.length>1&&D.ct[0][1]==D.ct[1][1];
-  S.push({bg:'var(--b)',h:`<div class="tag a d1" style="background:var(--g);color:#000">Quem mais trouxe a DROM</div>
-   <div class="ttl ol l1 a d2">Ranking<br>da casa</div>
+  S.push({bg:'var(--b)',h:`<div class="tag a d1" style="background:var(--g);color:#000">Quem mais contratou artistas DROM na casa</div>
+   <div class="ttl ol l1 a d2">Ranking<br>de contratantes</div>
    ${tie?`<div class="chip a d2">empate no topo!</div>`:''}
    <div class="rk" style="margin-top:calc(var(--u)*6)">${D.ct.map((c,i)=>`<div class="r a d${Math.min(3+i,6)} ${(i==0||(tie&&c[1]==D.ct[0][1]))?'f':''}"><span class="p">${tie&&c[1]==D.ct[0][1]?1:i+1}</span><span class="n">${c[0]}</span><span class="q">${c[1]}<small>shows</small></span></div>`).join('')}</div>`})}
  S.push({bg:'var(--o)',h:`${st(2,'width:70%;left:15%;top:17%;transform:rotate(-6deg)')}
@@ -102,29 +105,28 @@ async function story(D){
   if(o.ol){x.lineJoin='round';x.lineWidth=sz*.14;x.strokeStyle='#000';x.fillStyle='#000';x.fillText(t,X+sz*.05,Y+sz*.06);x.strokeText(t,X,Y)}
   x.fillStyle=fill;x.fillText(t,X,Y)};
  const box=(X,Y,w,h,fill,sh=10)=>{x.fillStyle='#000';x.fillRect(X+sh,Y+sh,w,h);x.fillStyle=fill;x.fillRect(X,Y,w,h);x.lineWidth=6;x.strokeStyle='#000';x.strokeRect(X,Y,w,h)};
+ const mid=(t,X,Y,h,sz,f,fill,o={})=>{x.font=`${sz}px ${f}`;const m=x.measureText(t);T(t,X,Y+h/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2,sz,f,fill,o)};
  const fit=(t,f,max,w)=>{let s=max;x.font=`${s}px ${f}`;while(x.measureText(t).width>w&&s>40){s-=4;x.font=`${s}px ${f}`}return s};
  x.fillStyle=C.b;x.fillRect(0,0,1080,1920);
- const s3=await li('i/st3.webp');if(s3){x.save();x.translate(760,120);x.rotate(.12);x.drawImage(s3,0,0,280,280*405/700);x.restore()}
- const s2=await li('i/st2.webp');if(s2){x.save();x.translate(60,170);x.rotate(-.04);x.drawImage(s2,0,0,440,440*221/700);x.restore()}
- x.font='40px IvyB';const tw=x.measureText('RETROSPECTIVA 2026').width+50;box(60,350,tw,72,C.y,8);T('RETROSPECTIVA 2026',85,401,40,'IvyB','#000');
- T('DROM ×',60,535,92,'OBlk',C.w,{ol:1});
+ const s2=await li('i/st2.webp');if(s2){x.save();x.translate(60,150);x.rotate(-.03);x.drawImage(s2,0,0,520,520*221/700);x.restore()}
+ x.font='40px IvyB';const tw=x.measureText('RETROSPECTIVA 2026').width+50;box(60,350,tw,72,C.y,8);mid('RETROSPECTIVA 2026',85,350,72,40,'IvyB','#000');
+ T('DROM +',60,535,92,'OBlk',C.w,{ol:1});
  const nm=D.curto.toUpperCase(),ns=fit(nm,'OBlk',170,950);T(nm,60,535+ns*.92,ns,'OBlk',C.y,{ol:1});
  let y=730;
  box(60,y,960,280,C.o);x.font='220px OBlk';const nw=x.measureText(fmt(D.n26)).width;T(fmt(D.n26),95,y+200,220,'OBlk','#fff',{ol:1});
  T('SHOWS',125+nw,y+115,84,'OBlk','#000');T('DROM',125+nw,y+195,84,'OBlk','#000');
  const cresc=D.n25>0&&D.n26>D.n25;const sub=cresc?`+${Math.round((D.n26/D.n25-1)*100)}% em relação a 2025`:(D.tot>D.n26?`${fmt(D.tot)} shows juntos desde ${D.desde}`:'em 2026');
  T(sub,98,y+252,38,'OSemi','#000');y=1040;
- box(60,y,460,215,C.g);T(fmt(D.dias),95,y+130,124,'OBlk','#000');T((D.tipo==='casa'?(D.dias==1?'NOITE':'NOITES'):(D.dias==1?'DATA':'DATAS')),95,y+188,50,'OBlk','#000');
- box(560,y,460,215,C.p);T(fmt(D.horas),595,y+130,124,'OBlk','#000');T(D.horas==1?'HORA DE SOM':'HORAS DE SOM',595,y+188,50,'OBlk','#000');
+ const tile=(X,fill,n,l)=>{box(X,y,460,215,fill);T(fmt(n),X+35,y+130,124,'OBlk','#000');T(l,X+35,y+188,fit(l,'OBlk',50,400),'OBlk','#000')};
+ tile(60,C.g,D.dias,D.dias==1?'DIA COM SHOW':'DIAS COM SHOWS');tile(560,C.p,D.horas,D.horas==1?'HORA DE MÚSICA':'HORAS DE MÚSICA');
  y=1312;T('MAIS CONTRATADOS',60,y,40,'IvyB',C.w);y=1338;
- const A=D.art.slice(0,3),pw=300,ph=300,gap=30,x0=A.length===3?60:(1080-(A.length*pw+(A.length-1)*gap))/2;
+ const A=D.art.slice(0,3),pw=300,ph=350,gap=30,x0=A.length===3?60:(1080-(A.length*pw+(A.length-1)*gap))/2;
  for(let i=0;i<A.length;i++){const X=x0+i*(pw+gap),im=await li(`i/${IMG[A[i][0]]}-card.webp`);
-  x.fillStyle='#000';x.fillRect(X+10,y+10,pw,ph);if(im){const sh=im.width*ph/pw;x.drawImage(im,0,im.height*.03,im.width,sh,X,y,pw,ph)}
+  x.fillStyle='#000';x.fillRect(X+10,y+10,pw,ph+62);if(im)x.drawImage(im,0,0,im.width,im.width*ph/pw,X,y,pw,ph);
   x.lineWidth=6;x.strokeStyle='#000';x.strokeRect(X,y,pw,ph);
-  const nmA=A[i][0].toUpperCase(),s=fit(nmA,'OBlk',42,pw-30);x.fillStyle=i?'#fff':C.y;x.fillRect(X,y+ph-58,pw,58);x.strokeRect(X,y+ph-58,pw,58);T(nmA,X+pw/2,y+ph-14,s,'OBlk','#000',{al:'center'});
-  x.font='32px OBlk';const lb=`${A[i][1]} ${A[i][1]==1?'SHOW':'SHOWS'}`,lw=x.measureText(lb).width+26;x.fillStyle='#000';x.fillRect(X+pw-lw-10,y+10,lw,48);T(lb,X+pw-23,y+46,32,'OBlk',C.y,{al:'right'})}
- T('OBRIGADO PELA PARCERIA!',540,1735,60,'OBlkI',C.y,{ol:1,al:'center'});
- T('@dromentretenimento  ·  dromentretenimento.com',540,1792,32,'OSemi',C.w,{al:'center'});
+  const nmA=A[i][0].toUpperCase(),s=fit(nmA,'OBlk',40,pw-24);x.fillStyle=i?'#fff':C.y;x.fillRect(X,y+ph,pw,62);x.strokeRect(X,y+ph,pw,62);mid(nmA,X+pw/2,y+ph,62,s,'OBlk','#000',{al:'center'});
+  T(`${A[i][1]} ${A[i][1]==1?'SHOW':'SHOWS'}`,X+pw/2,y+ph+118,38,'OBlk',C.y,{al:'center',ol:1})}
+ T('@dromentretenimento',540,1885,30,'OSemi',C.w,{al:'center'});
  return new Promise(r=>c.toBlob(r,'image/png'));
 }
 
