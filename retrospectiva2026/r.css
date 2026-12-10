@@ -95,3 +95,4 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 .nav .nx.hot{background:var(--g);height:calc(var(--u)*15);padding:0 calc(var(--u)*6);font-size:calc(var(--u)*5);animation:hot 1.4s ease-in-out infinite}
 @keyframes hot{0%,100%{transform:scale(1);box-shadow:4px 4px 0 #000,0 0 0 0 #17FF0Daa}50%{transform:scale(1.06);box-shadow:4px 4px 0 #000,0 0 0 calc(var(--u)*3) #17FF0D00}}
+.tc .bd{justify-self:start;width:fit-content}
