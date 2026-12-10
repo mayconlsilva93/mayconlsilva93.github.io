@@ -1,0 +1,1 @@
+window.RCFG={api:''};
